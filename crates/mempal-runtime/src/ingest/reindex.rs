@@ -51,6 +51,10 @@ pub enum ReindexError {
     },
 }
 
+#[allow(
+    clippy::result_large_err,
+    reason = "Preserve the public ReindexError variants for downstream pattern matching"
+)]
 pub async fn reindex_sources<E: Embedder + ?Sized>(
     db: &Database,
     embedder: &E,
@@ -126,6 +130,10 @@ pub async fn reindex_sources<E: Embedder + ?Sized>(
     Ok(report)
 }
 
+#[allow(
+    clippy::result_large_err,
+    reason = "Return the same typed error as the public reindex API without boxing and unboxing"
+)]
 async fn reindex_one_source<E: Embedder + ?Sized>(
     db: &Database,
     embedder: &E,
